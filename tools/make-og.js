@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 'use strict';
 
+// Builds the 1200 × 630 link-preview card (assets/img/og-image.png) from the site data.
 // From the repository root: node tools/make-og.js /tmp/metal2humanoid-card.html
-// Render the standalone HTML at 1200 × 630 CSS pixels and device scale 1:
+// Then render the standalone HTML at 1200 × 630 CSS pixels and device scale 1:
 // chromium --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 \
 //   --screenshot="$PWD/assets/img/og-image.png" file:///tmp/metal2humanoid-card.html
 const fs = require('fs');
 const path = require('path');
 const { esc } = require('../src/html');
 const site = require('../data/site.json');
-const { walkingVideo } = require('../data/course.json');
+const course = require('../data/course.json');
 
 const out = process.argv[2];
 if (!out) {
@@ -22,8 +23,13 @@ function dataUrl(asset, type) {
   return `data:${type};base64,${file.toString('base64')}`;
 }
 
-const font = dataUrl('assets/fonts/inter-latin-variable.woff2', 'font/woff2');
-const poster = dataUrl(walkingVideo.poster, 'image/jpeg');
+const TYPES = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
+const image = course.hero.image;
+const picture = dataUrl(image.src, TYPES[path.extname(image.src)]);
+const lato = dataUrl('assets/fonts/lato-latin-400-normal.woff2', 'font/woff2');
+const latoBold = dataUrl('assets/fonts/lato-latin-700-normal.woff2', 'font/woff2');
+const lora = dataUrl('assets/fonts/lora-latin-wght-normal.woff2', 'font/woff2');
+const brand = esc(site.name).replace(/\d+/, (digits) => `<span>${digits}</span>`);
 
 const html = `<!doctype html>
 <html lang="en">
@@ -31,74 +37,54 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <title>${esc(site.name)} share card</title>
 <style>
-@font-face {
-  font-family: CourseInter;
-  src: url("${font}") format("woff2");
-  font-weight: 100 900;
-}
+@font-face { font-family: CardLato; src: url("${lato}") format("woff2"); font-weight: 400; }
+@font-face { font-family: CardLato; src: url("${latoBold}") format("woff2"); font-weight: 700; }
+@font-face { font-family: CardLora; src: url("${lora}") format("woff2"); font-weight: 400 700; }
 * { box-sizing: border-box; }
 body {
+  position: relative;
   width: 1200px;
   height: 630px;
   margin: 0;
-  padding: 50px 58px;
-  background: #191619;
-  color: #f2eeef;
-  font-family: CourseInter, system-ui, sans-serif;
+  overflow: hidden;
+  background: #0b0b0b;
+  color: #eaeaea;
+  font-family: CardLato, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding-bottom: 25px;
-  border-bottom: 2px solid #514950;
-}
-.brand { font-size: 40px; font-weight: 650; letter-spacing: -.055em; }
-.session { font-size: 22px; font-weight: 550; color: #cdc4c7; }
-main {
-  display: grid;
-  grid-template-columns: 1.13fr 1fr;
-  gap: 35px;
-  align-items: center;
-  margin-top: 28px;
-}
+main { position: absolute; inset: 0 440px 0 0; display: flex; flex-direction: column; padding: 54px 0 46px 68px; }
+.brand { font-family: CardLora, Georgia, serif; font-size: 38px; letter-spacing: -.015em; line-height: 1; }
+.brand span { color: #3fbf6f; }
+.session { margin-top: 14px; font-size: 19px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #3fbf6f; }
 h1 {
-  margin: 0;
-  font-size: 62px;
-  line-height: 1.04;
-  letter-spacing: -.055em;
-  font-weight: 650;
+  margin: auto 0 0;
+  font-family: CardLora, Georgia, serif;
+  font-size: 70px;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.02em;
   text-wrap: balance;
 }
-.intro {
-  margin: 27px 0 0;
-  max-width: 490px;
-  font-size: 25px;
-  line-height: 1.4;
-  color: #cdc4c7;
+.intro { margin: 24px 0 auto; max-width: 640px; font-size: 25px; line-height: 1.42; color: #c9cdd2; text-wrap: balance; }
+.credit { margin: 0; max-width: 640px; font-size: 15.5px; line-height: 1.45; color: #9aa0a6; }
+figure { position: absolute; inset: 0 0 0 760px; margin: 0; display: grid; place-items: center; }
+figure::before {
+  content: "";
+  position: absolute; inset: 40px -30px 60px -60px;
+  background: radial-gradient(closest-side, rgb(234 234 234 / 11%), transparent);
 }
-figure { margin: 0; text-align: center; }
-img { display: block; width: auto; height: 350px; margin-inline: auto; border-radius: 12px; }
-figcaption { margin-top: 12px; font-size: 18px; line-height: 1.35; color: #cdc4c7; }
-figcaption strong { font-weight: 600; color: #5ec962; }
-.credit { display: block; margin-top: 5px; font-size: 16px; color: #cdc4c7; }
+img { position: relative; display: block; width: auto; height: 566px; }
 </style>
 </head>
 <body>
-  <header><span class="brand">${esc(site.name)}</span><span class="session">January offering · MIT IAP 2027</span></header>
   <main>
-    <div>
-      <h1>${esc(site.tagline)}</h1>
-      <p class="intro">An independent robotics course developed by its instructors and members of the Homebrew Robotics Network.</p>
-    </div>
-    <figure>
-      <img src="${poster}" width="${walkingVideo.width}" height="${walkingVideo.height}" alt="${esc(walkingVideo.alt)}">
-      <figcaption><strong>${esc(walkingVideo.title)}</strong><br>${esc(walkingVideo.courseNote)}
-        <span class="credit">Simulation by ${esc(walkingVideo.creator)}. Model by ${esc(walkingVideo.modelCreator)} (${esc(walkingVideo.modelLicense)}).</span>
-      </figcaption>
-    </figure>
+    <div class="brand">${brand}</div>
+    <div class="session">${esc(course.term)} · January offering</div>
+    <h1>${esc(site.tagline)}</h1>
+    <p class="intro">An independent robotics course developed by its instructors and members of the Homebrew Robotics Network.</p>
+    <p class="credit">Pictured: ${esc(image.title)} (${esc(image.license)}). ${esc(image.note)}</p>
   </main>
+  <figure><img src="${picture}" width="${image.width}" height="${image.height}" alt="${esc(image.alt)}"></figure>
 </body>
 </html>\n`;
 

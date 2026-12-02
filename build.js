@@ -50,20 +50,29 @@ if (data.site.contact.formUrl) {
 }
 
 if (data.site.apply?.enabled) {
-  const { url, buttonLabel, closesAt } = data.site.apply;
+  const { url, buttonLabel, closesAt, banner } = data.site.apply;
   need(/^https:\/\//.test(url || ''), 'site.apply.url must be an HTTPS URL');
   need(buttonLabel, 'site.apply.buttonLabel is required');
   need(/(?:Z|[+-]\d{2}:\d{2})$/.test(closesAt) && Number.isFinite(Date.parse(closesAt)),
     'site.apply.closesAt must be a timestamp with a UTC offset');
+  need(!banner || banner.headline, 'site.apply.banner needs a headline');
+  // Visitors' browsers hide the banner and buttons after the deadline; this is a reminder to tidy the data.
+  if (Date.parse(closesAt) <= Date.now()) {
+    console.warn(`warning: site.apply.closesAt (${closesAt}) has passed. Set site.apply.enabled to false in data/site.json to drop the application banner from the pages.`);
+  }
 }
+need(data.schedule.timezone, 'schedule.timezone is required');
 
 const MATERIAL_KEYS = ['slides', 'notes', 'recording', 'instructions', 'code', 'notebook'];
+const SESSION_TYPES = ['orientation', 'lecture', 'lab', 'session', 'showcase', 'break'];
 data.schedule.weeks.forEach((w) => {
   need(Number.isInteger(w.number) && w.title, 'each schedule week needs a number and title');
   (w.sessions || []).forEach((s) => {
     need(/^\d{4}-\d{2}-\d{2}$/.test(s.date || ''), `week ${w.number}: session dates must be YYYY-MM-DD (got ${s.date})`);
-    need(['lecture', 'lab', 'session', 'showcase'].includes(s.type), `week ${w.number}: session type must be 'lecture', 'lab', 'session' or 'showcase'`);
+    need(SESSION_TYPES.includes(s.type), `week ${w.number}: session type must be one of ${SESSION_TYPES.join(', ')} (got ${s.type})`);
     need(s.title, `week ${w.number}: every session needs a title`);
+    need(s.type === 'break' || s.published === false || s.summary, `week ${w.number}: '${s.title}' on ${s.date} needs a summary for the week-by-week list`);
+    need(s.mandatory === undefined || typeof s.mandatory === 'boolean', `week ${w.number}: 'mandatory' must be true or false`);
     Object.keys(s.materials || {}).forEach((k) => need(MATERIAL_KEYS.includes(k), `week ${w.number}: unknown material key '${k}'`));
   });
 });
@@ -74,6 +83,18 @@ data.materials.groups.forEach((g) => (g.items || []).forEach((it) => {
   need(it.status !== 'available' || it.url, `materials: '${it.title}' is 'available' but has no url`);
   need(it.status !== 'coming' || !it.url, `materials: '${it.title}' is 'coming' but has a url; use 'available' or 'in-progress'`);
 }));
+
+if (data.materials.wip) {
+  const wip = data.materials.wip;
+  need(wip.label && wip.meaning, 'materials.wip needs a label and a meaning');
+  need(!wip.note || !wip.note.link || /^https:\/\//.test(wip.note.url || ''), 'materials.wip.note.url must be an HTTPS URL when the note has a link');
+}
+if (data.materials.courseNotes) {
+  const notes = data.materials.courseNotes;
+  need(/^https:\/\//.test(notes.url || ''), 'materials.courseNotes.url must be an HTTPS URL');
+  need(notes.title && notes.label, 'materials.courseNotes needs a title and a label');
+  need(!notes.inline || notes.inline.link, 'materials.courseNotes.inline needs the linked words in "link"');
+}
 
 const PROGRESS_STATUSES = ['demonstrated', 'in-progress', 'goal'];
 data.progress.entries.forEach((e) => {
@@ -103,7 +124,8 @@ const pages = {
     title: `${site.name}: ${site.tagline}`,
     description: site.description,
     path: 'index.html',
-    current: 'index.html#overview',
+    current: null,
+    timezone: data.schedule.timezone,
     body: renderIndex(data)
   }),
   'sponsor.html': page({
@@ -112,6 +134,7 @@ const pages = {
     description: `${data.sponsors.headline} Support student builds with hardware, tools, fabrication, funding, or mentorship.`,
     path: 'sponsor.html',
     current: 'sponsor.html',
+    timezone: data.schedule.timezone,
     body: renderSponsor(data)
   }),
   '404.html': page({
@@ -121,6 +144,7 @@ const pages = {
     path: '404.html',
     current: null,
     root: `${base}/`,
+    timezone: data.schedule.timezone,
     body: renderNotFound(data)
   })
 };
@@ -176,15 +200,39 @@ if (CHECK_LINKS) {
     const re = /(?:href|src)="(https?:\/\/[^"]+)"/g; let m;
     while ((m = re.exec(html))) urls.add(m[1].replace(/&amp;/g, '&'));
   }
-  const check = async (url) => {
+  const request = async (url) => {
     const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 15000);
     try {
       let r = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'Mozilla/5.0 (link check)' } });
       if (r.status === 405 || r.status === 403) r = await fetch(url, { method: 'GET', redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'Mozilla/5.0 (link check)' } });
-      return [url, r.status];
-    } catch (err) { return [url, `error: ${err.name}`]; } finally { clearTimeout(t); }
+      return r.status;
+    } catch (err) { return `error: ${err.name}`; } finally { clearTimeout(t); }
   };
-  Promise.all([...urls].map(check)).then((results) => {
+  // Busy servers (GitHub's notebook viewer in particular) answer 429 or 5xx in bursts; ask again before calling a link broken.
+  const check = async (url) => {
+    let status = await request(url);
+    for (let attempt = 1; attempt <= 3 && (typeof status !== 'number' || status === 429 || status >= 500); attempt++) {
+      await new Promise((resolve) => setTimeout(resolve, attempt * 2500));
+      status = await request(url);
+    }
+    return [url, status];
+  };
+  // One request at a time per site. A burst of requests to one server gets throttled and would be reported as broken links.
+  const bySite = new Map();
+  for (const url of urls) {
+    const site = new URL(url).host;
+    bySite.set(site, [...(bySite.get(site) || []), url]);
+  }
+  const checkSite = async (list) => {
+    const checked = [];
+    for (const url of list) {
+      checked.push(await check(url));
+      await new Promise((resolve) => setTimeout(resolve, 400));
+    }
+    return checked;
+  };
+  Promise.all([...bySite.values()].map(checkSite)).then((groups) => {
+    const results = groups.flat();
     // 999 is LinkedIn's bot block: the page cannot be verified from a script, but it is not a dead link.
     const bad = results.filter(([, st]) => typeof st !== 'number' || (st >= 400 && st !== 999));
     results.forEach(([u, st]) => console.log(`${String(st === 999 ? 'n/a' : st).padEnd(6)} ${u}${st === 999 ? '  (blocks automated checks; verify in a browser)' : ''}`));

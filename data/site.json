@@ -1,4 +1,5 @@
 {
+  "_doc": "Site-wide settings. 'nav' lists the header links; an 'index.html#section' link is highlighted while that section is on screen. 'apply' drives every application call to action: the banner under the header, the Apply button in the header, and the button in the page introduction. They all disappear on their own once 'closesAt' passes (it must carry a UTC offset), and '{deadline}' in the banner headline is replaced with the closing date. Set 'apply.enabled' to false to remove them straight away. 'allowIndexing' false asks search engines not to index the site.",
   "name": "Metal2Humanoid",
   "version": "0.1.0",
   "tagline": "Design your actuator, build the humanoid.",
@@ -7,16 +8,16 @@
   "basePath": "",
   "nav": [
     {
-      "label": "Overview",
+      "label": "Calendar",
+      "href": "index.html#calendar"
+    },
+    {
+      "label": "Week by week",
+      "href": "index.html#learn"
+    },
+    {
+      "label": "Take part",
       "href": "index.html#overview"
-    },
-    {
-      "label": "Jan ’27 MIT",
-      "href": "index.html#january"
-    },
-    {
-      "label": "Weekly hours",
-      "href": "index.html#iap-2027-weekly-hours"
     },
     {
       "label": "Notes & code",
@@ -29,6 +30,10 @@
     {
       "label": "Team",
       "href": "index.html#team"
+    },
+    {
+      "label": "Sponsor",
+      "href": "sponsor.html"
     }
   ],
   "contact": {
@@ -57,7 +62,7 @@
   },
   "social": {
     "image": "assets/img/og-image.png",
-    "imageAlt": "Metal2Humanoid. Design your actuator, build the humanoid. January offering at MIT IAP 2027. The Roboto Origin model walks in a MuJoCo simulation. Students will build a different humanoid design."
+    "imageAlt": "Metal2Humanoid. Design your actuator, build the humanoid. January offering at MIT IAP 2027. A render of the Berkeley Humanoid Lite reference model. Students will build a different humanoid design."
   },
   "footer": {
     "disclaimer": "Metal2Humanoid is an independent community course. The January 2027 offering is part of MIT IAP.",
@@ -67,7 +72,14 @@
     "enabled": true,
     "url": "https://docs.google.com/forms/d/e/1FAIpQLSeh2ja-oTR3K2uPcpawhoVvlqWZJ42Vkevi3lGKaVPM573SNg/viewform",
     "buttonLabel": "Apply for IAP",
-    "closesAt": "2026-12-13T00:00:00-05:00"
+    "closesAt": "2026-12-13T00:00:00-05:00",
+    "banner": {
+      "kicker": "Current MIT students · applications open",
+      "headline": "Apply by {deadline} to take Metal2Humanoid this IAP",
+      "text": "About 20 places. January 4–29, 2027, in person at MIT. Basic programming experience is expected; no prior hardware experience is required. The application is a short Google Form.",
+      "buttonLabel": "Apply now",
+      "navLabel": "Apply"
+    }
   },
   "allowIndexing": false
 }

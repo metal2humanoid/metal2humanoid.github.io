@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFAF7">
-<meta name="theme-color" content="#191619">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f5">
 <title>How to Sponsor · Metal2Humanoid</title>
 <meta name="description" content="Support student robot builds Support student builds with hardware, tools, fabrication, funding, or mentorship.">
 <link rel="canonical" href="https://metal2humanoid.github.io/sponsor.html">
@@ -15,7 +14,7 @@
 <meta property="og:description" content="Support student robot builds Support student builds with hardware, tools, fabrication, funding, or mentorship.">
 <meta property="og:url" content="https://metal2humanoid.github.io/sponsor.html">
 <meta property="og:image" content="https://metal2humanoid.github.io/assets/img/og-image.png">
-<meta property="og:image:alt" content="Metal2Humanoid. Design your actuator, build the humanoid. January offering at MIT IAP 2027. The Roboto Origin model walks in a MuJoCo simulation. Students will build a different humanoid design.">
+<meta property="og:image:alt" content="Metal2Humanoid. Design your actuator, build the humanoid. January offering at MIT IAP 2027. A render of the Berkeley Humanoid Lite reference model. Students will build a different humanoid design.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Sponsor · Metal2Humanoid">
 <meta name="twitter:description" content="Support student robot builds Support student builds with hardware, tools, fabrication, funding, or mentorship.">
@@ -24,80 +23,90 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<script src="assets/js/appearance.js"></script>
+<link rel="preload" href="assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function () {
+  var root = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('m2h-appearance'); } catch (e) {}
+  root.classList.add('js');
+  if (saved === 'dark') {
+    root.classList.add('dark-theme');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0b0b0b');
+  }
+  if (Date.now() >= 1797138000000) root.classList.add('applications-closed');
+})();
+</script>
 <link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/team.css">
-<script defer src="assets/js/contact.js"></script>
+<script defer src="assets/js/site.js"></script>
 </head>
-<body>
+<body data-closes-at="1797138000000">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <div class="masthead">
-      <a class="brand" href="index.html">Metal2Humanoid <span class="brand-version">v0.1.0</span></a>
-      <span class="site-byline">By the course instructors and members of the Homebrew Robotics Network.</span>
-      <details class="appearance-picker" id="appearance-picker">
-    <summary aria-label="Appearance settings" aria-controls="appearance-options">
-      <span class="appearance-glyph" aria-hidden="true"></span>
-    </summary>
-    <fieldset id="appearance-options">
-      <legend>Appearance</legend>
-      <label><input type="radio" name="appearance" value="system" id="appearance-system" checked>System</label>
-      <label><input type="radio" name="appearance" value="light" id="appearance-light">Light</label>
-      <label><input type="radio" name="appearance" value="dark" id="appearance-dark">Dark</label>
-    </fieldset>
-  </details>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-name">Metal<span class="flourish">2</span>Humanoid</span><span class="brand-version">v0.1.0</span></a>
+    <nav class="site-nav" aria-label="Primary"><ul role="list"><li><a href="index.html#calendar">Calendar</a></li><li><a href="index.html#learn">Week by week</a></li><li><a href="index.html#overview">Take part</a></li><li><a href="index.html#materials">Notes &amp; code</a></li><li><a href="index.html#progress">Builds &amp; demos</a></li><li><a href="index.html#team">Team</a></li><li><a href="sponsor.html" aria-current="page">Sponsor</a></li></ul></nav>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden><svg class="icon icon-moon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M13.6 9.7A5.9 5.9 0 0 1 6.3 2.4a5.9 5.9 0 1 0 7.3 7.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><svg class="icon icon-sun" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="2.9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+      <a class="nav-cta when-open" data-apply-link href="https://docs.google.com/forms/d/e/1FAIpQLSeh2ja-oTR3K2uPcpawhoVvlqWZJ42Vkevi3lGKaVPM573SNg/viewform" rel="noopener">Apply</a>
     </div>
   </div>
-  <nav class="wrap secondary-nav" aria-label="Course navigation"><ul><li><a href="index.html#overview">Overview</a></li><li><a href="index.html#january">Jan ’27 MIT</a></li><li><a href="index.html#iap-2027-weekly-hours">Weekly hours</a></li><li><a href="index.html#materials">Notes &amp; code</a></li><li><a href="index.html#progress">Builds &amp; demos</a></li><li><a href="index.html#team">Team</a></li></ul></nav>
+  <div class="read-progress" aria-hidden="true"></div>
 </header>
+<section class="apply-banner when-open" aria-labelledby="apply-title">
+  <div class="wrap apply-inner">
+    <div class="apply-copy">
+      <p class="apply-kicker">Current MIT students · applications open</p>
+      <p class="apply-headline" id="apply-title">Apply by Saturday, December 12 to take Metal2Humanoid this IAP</p>
+      <p class="apply-text">About 20 places. January 4–29, 2027, in person at MIT. Basic programming experience is expected; no prior hardware experience is required. The application is a short Google Form.</p>
+    </div>
+    <p class="apply-action">
+      <a class="button button-apply" data-apply-link href="https://docs.google.com/forms/d/e/1FAIpQLSeh2ja-oTR3K2uPcpawhoVvlqWZJ42Vkevi3lGKaVPM573SNg/viewform" rel="noopener">Apply now <svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M6.5 3H3.5A1.5 1.5 0 0 0 2 4.5v8A1.5 1.5 0 0 0 3.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-3M9.5 2H14v4.5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <span class="apply-due">Deadline: <time datetime="2026-12-13T04:59:00.000Z">Saturday, Dec 12, 2026, 11:59 pm ET</time></span>
+    </p>
+  </div>
+</section>
 <main id="main" tabindex="-1">
+<div class="wrap page">
 <section class="hero hero-compact" aria-labelledby="sponsor-title">
-  <div class="wrap">
+  <div class="hero-copy">
     <p class="eyebrow">Metal2Humanoid · Sponsorship</p>
-    <h1 id="sponsor-title" class="hero-title hero-title-long">Support student robot builds</h1>
-    <p class="hero-lede">Metal2Humanoid is an independent robotics course developed by its instructors and members of the Homebrew Robotics Network. For the January 2027 MIT IAP offering, we’re seeking hardware, workshop access, and funding for 20 students to build and test actuators.</p>
+    <h1 id="sponsor-title">Support student robot builds</h1>
+    <p class="hero-intro">Metal2Humanoid is an independent robotics course developed by its instructors and members of the Homebrew Robotics Network. For the January 2027 MIT IAP offering, we’re seeking hardware, workshop access, and funding for 20 students to build and test actuators.</p>
     <p>Tell us which parts, equipment, funds, or engineering time you can offer, and when they would be available.</p>
     <a class="button button-primary" href="#contact">Contact the course team</a>
   </div>
 </section>
 
 <section class="section" id="needs" aria-labelledby="needs-title">
-  <div class="wrap">
-    <h2 id="needs-title">What the January session needs</h2>
-    <p>Our first priority is one actuator kit per student and spares for the shared benches. The team will confirm specifications, quantities, and delivery dates before accepting parts.</p>
-    <ul class="needs">
-      <li><h3>Actuator components and electronics</h3><p>Motors, motor controllers, encoders, bearings, transmission components, connectors, and wiring go into individual kits. Sensors, power distribution, and onboard compute support the shared humanoid.</p></li>
+  <h2 id="needs-title">What the January session needs</h2>
+  <p class="section-intro">Our first priority is one actuator kit per student and spares for the shared benches. The team will confirm specifications, quantities, and delivery dates before accepting parts.</p>
+  <ul class="paths needs" role="list">
+    <li><h3>Actuator components and electronics</h3><p>Motors, motor controllers, encoders, bearings, transmission components, connectors, and wiring go into individual kits. Sensors, power distribution, and onboard compute support the shared humanoid.</p></li>
 <li><h3>Fabrication and testing</h3><p>Printing and machining time turn designs into parts. Bench power supplies, meters, protected test stations, and robot support fixtures let teams check their assemblies.</p></li>
 <li><h3>Funding and shared compute</h3><p>Funds can cover kit preparation, consumables, replacement parts, and shipping. Shared compute lets students compare robot policies in simulation.</p></li>
 <li><h3>Engineering time and guest lectures</h3><p>Engineers can review designs, mentor a build, or bring a real robotics application to the final week’s guest lectures. Include the problem, the test you ran, and what happened.</p></li>
-    </ul>
-    <p><a href="assets/docs/Metal2Humanoid_IAP_2027_Course_Plan.pdf" download>Download the January course plan (PDF)</a></p>
-  </div>
+  </ul>
+  <p><a href="assets/docs/Metal2Humanoid_IAP_2027_Course_Plan.pdf" download>Download the January course plan (PDF)</a></p>
 </section>
 
 <section class="section" id="where" aria-labelledby="where-title">
-  <div class="wrap">
-    <h2 id="where-title">What the teams will do with your support</h2>
-    <p>Every actuator that meets the course specification will be used. Students test their designs in Week 1, then work in teams to assemble the shared humanoid and investigate motion and learned skills. On January 29 each team will show a result from hardware or simulation and submit an annotated recording with a supporting notebook or log.</p>
-    <p>Explore the <a href="index.html#progress">builds and demos</a> or browse the <a href="index.html#materials">course notes and code</a>.</p>
-  </div>
+  <h2 id="where-title">What the teams will do with your support</h2>
+  <p class="prose">Every actuator that meets the course specification will be used. Students test their designs in Week 1, then work in teams to assemble the shared humanoid and investigate motion and learned skills. On January 29 each team will show a result from hardware or simulation and submit an annotated recording with a supporting notebook or log.</p>
+  <p class="prose">Explore the <a href="index.html#progress">builds and demos</a> or browse the <a href="index.html#materials">course notes and code</a>.</p>
 </section>
 
 <section class="section" id="benefits" aria-labelledby="benefits-title">
-  <div class="wrap">
-    <h2 id="benefits-title">How we credit support</h2>
-    <p>With your permission, we’ll name your organization alongside its contribution. A build update can show where a component was used and what students measured. We welcome sponsors at Demo Day and can share practical feedback from the teams.</p>
-  </div>
+  <h2 id="benefits-title">How we credit support</h2>
+  <p class="prose">With your permission, we’ll name your organization alongside its contribution. A build update can show where a component was used and what students measured. We welcome sponsors at Demo Day and can share practical feedback from the teams.</p>
 </section>
 
 <section class="section" id="sponsors" aria-labelledby="sponsors-title">
-  <div class="wrap">
-    <h2 id="sponsors-title">Current sponsors</h2>
-    <p>Confirmed supporters will be listed here with their permission.</p>
-    <p>Tomás Lozano-Pérez is the faculty sponsor for MIT IAP 2027. <a href="index.html#team">Meet the course team</a>.</p>
-  </div>
+  <h2 id="sponsors-title">Current sponsors</h2>
+  <p class="prose">Confirmed supporters will be listed here with their permission.</p>
+  <p class="prose">Tomás Lozano-Pérez is the faculty sponsor for MIT IAP 2027. <a href="index.html#team">Meet the course team</a>.</p>
 </section>
+</div>
 </main>
 <footer class="site-footer">
   <div class="wrap">

@@ -1,5 +1,27 @@
 {
+  "_doc": "Links for the Notes & code section. 'wip' marks the section as a work in progress: its 'label' is the tag beside the section heading and every subsection heading, and 'note' is the line under the section heading, split around the linked words. Remove 'wip' to drop the tags and the note, or set \"wip\": false on one group, on 'platform', or on 'courseNotes' to drop the tag there only. 'courseNotes' is the highlighted box at the top of the section and the sentence under the week-by-week heading: it points to the page where the course notes will live. 'inline' is that sentence, split around the linked words. Remove 'courseNotes' to drop both.",
   "intro": "Start with the lesson notes or open a student notebook. The January course plan gives the dates, lab milestones, and Demo Day handoff.",
+  "wip": {
+    "label": "WIP",
+    "meaning": "Work in progress",
+    "note": {
+      "before": "Work in progress (WIP): the ",
+      "link": "course repository on GitHub",
+      "url": "https://github.com/hbrnetwork/metal2humanoid",
+      "after": " may not be up to date."
+    }
+  },
+  "courseNotes": {
+    "title": "Course notes will live on Ben Zandonati’s site",
+    "text": "Notes for the January course will be posted on his Metal2Humanoid page.",
+    "label": "Open the course notes page",
+    "url": "https://benzandonati.co.uk/notes/courses/metal2humanoid/",
+    "inline": {
+      "before": "Course notes will live on ",
+      "link": "Ben Zandonati’s course page",
+      "after": "."
+    }
+  },
   "groups": [
     {
       "title": "Course notes and code",

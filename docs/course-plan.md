@@ -6,16 +6,15 @@ Hands-on course covering actuator design, humanoid robots, simulation, and polic
 
 The course is for current MIT undergraduate and graduate students with basic programming experience. The notebooks use Python. Beginners in hardware, controls, and machine learning are welcome.
 
-## When we meet
+## When and where we meet
 
 | Dates | Meeting times |
 | --- | --- |
-| January 4–8 | Monday through Friday, 1–4 pm. Orientation on Monday, January 4 is mandatory. Attendance is expected at the Wednesday and Thursday open labs. |
-| January 12–28 | Tuesday and Thursday lectures, 1–2:30 pm. Friday labs on January 15 and 22, 1–4 pm. |
+| January 4–8 | Monday through Friday, 1–4 pm, with Lab 1 on Friday. Orientation on Monday, January 4 is mandatory. Attendance is expected at the Wednesday and Thursday open hours. |
+| January 12–28 | Tuesday and Thursday lectures, 1–2:30 pm. Friday labs on January 15 and 22. |
 | January 29 | Friday, Lab 4 and Demo Day. |
-| January 9 and 23 | Optional Saturday events. |
 
-**30 hours & Demo Day.** The course includes nine lectures and four Friday labs. The weekday meetings before Demo Day account for 15, 6, 6, and 3 hours across the four weeks.
+**Eight lectures, four Friday labs & Demo Day.** Lectures meet in Room 1-150. Orientation, open hours, and the Friday labs are at Metropolis. Times for the Friday labs on January 15, 22, and 29 are still to be announced.
 
 ## What each team takes from one week into the next
 
@@ -34,12 +33,11 @@ The course is for current MIT undergraduate and graduate students with basic pro
 
 | Date | Activity |
 | --- | --- |
-| Mon, Jan 4 | **1–4 pm.** Mandatory orientation and Lecture 1. Explore the hardware, trace the path from joint command to encoder reading, and form teams. Metal2Actuator hackathon begins. |
-| Tue, Jan 5 | **1–2 pm.** Lecture 2, motors and actuators. **2–4 pm.** The Metal2Actuator hackathon continues. Students choose a design change and predict its effect. |
-| Wed, Jan 6 | **1–4 pm.** Open lab. Build and inspect variants, then test them against the shared specification. |
-| Thu, Jan 7 | **1–2 pm.** Lecture 3, actuators and humanoids. **2–4 pm.** Open lab. Check how the units mount and respond on the prepared mechanism. |
-| Fri, Jan 8 | **1–4 pm.** Final day of hackathon. Actuators tested to meet spec go into the humanoid build. Lab 1 covers system identification and handoff. Record each unit’s test results. Use one measured response to predict another. |
-| Sat, Jan 9 | **Optional.** Hackathon results, celebration, and office hours. Staff and volunteers demonstrate coordinated motion with student-built actuators on the prepared mechanism. |
+| Mon, Jan 4 | **1–4 pm, Metropolis.** Mandatory orientation. Explore the hardware, trace the path from joint command to encoder reading, and form teams. |
+| Tue, Jan 5 | **1–2:30 pm, Room 1-150.** Lecture 1, introduction and motivation. **2:30–4 pm, Metropolis.** Walk over together. The Metal2Actuator hackathon begins. Students choose a design change and predict its effect. |
+| Wed, Jan 6 | **1–4 pm, Metropolis.** Open hours. Build and inspect variants, then test them against the shared specification. |
+| Thu, Jan 7 | **1–2:30 pm, Room 1-150.** Lecture 2, motors and actuators. **2:30–4 pm, Metropolis.** Open hours. Check how the units mount and respond on the prepared mechanism. |
+| Fri, Jan 8 | **1–4 pm, Metropolis.** Final day of hackathon. Actuators tested to meet spec go into the humanoid build. Lab 1 covers system identification and putting everything together. Record each unit’s test results. Use one measured response to predict another. |
 
 ### From a bench trace to the next builder
 
@@ -57,9 +55,9 @@ The course team is choosing between a Berkeley Humanoid Lite–based chassis and
 
 | Date | Activity |
 | --- | --- |
-| Tue, Jan 12 | **1–2:30 pm.** Lecture 4, simulation and motion. Replay measured joint motion in a model and check its units, zero, and direction. |
-| Thu, Jan 14 | **1–2:30 pm.** Lecture 5, kinematics. Predict the position of a limb tip from joint angles and explore the inverse problem. |
-| Fri, Jan 15 | **1–4 pm.** Lab 2, custom humanoid integration. Bring the physical subsystems together and compare measured limb motion with a prediction. |
+| Tue, Jan 12 | **1–2:30 pm, Room 1-150.** Lecture 3, simulation and motion. Replay measured joint motion in a model and check its units, zero, and direction. |
+| Thu, Jan 14 | **1–2:30 pm, Room 1-150.** Lecture 4, kinematics. Predict the position of a limb tip from joint angles and explore the inverse problem. |
+| Fri, Jan 15 | **Metropolis, time to be announced.** Lab 2, custom humanoid integration. Bring the physical subsystems together and compare measured limb motion with a prediction. |
 
 Monday, January 11 and Wednesday, January 13 are breaks. If the class started on Metal2Humanoid in Week 1, the teams continue that build. If it started on a Berkeley-based chassis, the teams apply the interface checks to the custom humanoid. If the full assembly needs more time, each team records what its subsystem did, the evidence, and the remaining interface issue. A completed walking test is a separate result.
 
@@ -69,10 +67,9 @@ Monday, January 11 and Wednesday, January 13 are breaks. If the class started on
 
 | Date | Activity |
 | --- | --- |
-| Tue, Jan 19 | **1–2:30 pm.** Lecture 6, robot learning. Run a supplied policy and examine how a change in training affects its performance. |
-| Thu, Jan 21 | **1–2:30 pm.** Lecture 7, Sim2Sim2Real: Moving a skill from simulation to hardware. Compare behavior in simulation with the available hardware evidence. |
-| Fri, Jan 22 | **1–4 pm.** Lab 3. Train and test robot skills in teams. Capture a first Demo Day backup, identify the hardware or simulation used, and attach a supporting notebook or log. |
-| Sat, Jan 23 | **Optional.** Office hours. |
+| Tue, Jan 19 | **1–2:30 pm, Room 1-150.** Lecture 5, robot learning. Run a supplied policy and examine how a change in training affects its performance. |
+| Thu, Jan 21 | **1–2:30 pm, Room 1-150.** Lecture 6, Sim2Sim2Real: Moving a skill from simulation to hardware. Compare behavior in simulation with the available hardware evidence. |
+| Fri, Jan 22 | **Metropolis, time to be announced.** Lab 3. Train and test robot skills in teams. Capture a first Demo Day backup, identify the hardware or simulation used, and attach a supporting notebook or log. |
 
 Monday, January 18 (Martin Luther King Jr. Day) and Wednesday, January 20 are breaks. Simulation and recorded traces let the teams continue software work while physical integration proceeds.
 
@@ -84,9 +81,9 @@ Monday, January 18 (Martin Luther King Jr. Day) and Wednesday, January 20 are br
 
 | Date | Activity |
 | --- | --- |
-| Tue, Jan 26 | **1–2:30 pm.** Lecture 8, applied humanoid robotics and guest talks. Part of the slot can be used for rehearsal if needed. |
-| Thu, Jan 28 | **1–2:30 pm.** Lecture 9, final class and guest lectures. |
-| Fri, Jan 29 | **Lab 4, Demo Day.** Show off the hardware you built and what the robot can do! |
+| Tue, Jan 26 | **1–2:30 pm, Room 1-150.** Lecture 7, applied humanoid robotics and guest talks. Part of the slot can be used for rehearsal if needed. |
+| Thu, Jan 28 | **1–2:30 pm, Room 1-150.** Lecture 8, final class and guest lectures. |
+| Fri, Jan 29 | **Metropolis, time to be announced.** Lab 4, Demo Day and mixer. Show off the hardware you built and what the robot can do! |
 
 Monday, January 25 is a break. Wednesday, January 27 is a break reserved for possible Demo Day preparation. Each team hands over **an annotated recording plus its supporting notebook or log**. Include a timestamp where a viewer can check the claim and identify the platform used. A recorded or simulated run can carry the demonstration when live hardware is unavailable.
 

@@ -1,46 +1,86 @@
 'use strict';
 
-const { esc, isExternal, linkAttrs } = require('./html');
+const { esc, isExternal, linkAttrs, icons } = require('./html');
 const { renderContact } = require('./team');
+const { deadline } = require('./apply');
 
-function appearancePicker() {
-  return `<details class="appearance-picker" id="appearance-picker">
-    <summary aria-label="Appearance settings" aria-controls="appearance-options">
-      <span class="appearance-glyph" aria-hidden="true"></span>
-    </summary>
-    <fieldset id="appearance-options">
-      <legend>Appearance</legend>
-      <label><input type="radio" name="appearance" value="system" id="appearance-system" checked>System</label>
-      <label><input type="radio" name="appearance" value="light" id="appearance-light">Light</label>
-      <label><input type="radio" name="appearance" value="dark" id="appearance-dark">Dark</label>
-    </fieldset>
-  </details>`;
+/** "Metal2Humanoid" with the digit set apart so the stylesheet can colour it. */
+function brandName(name) {
+  return `<span class="brand-name">${esc(name).replace(/\d+/, (digits) => `<span class="flourish">${digits}</span>`)}</span>`;
 }
 
-function secondaryNav(site, root, current) {
-  const items = site.nav.filter(item => !item.cta).map(item => {
-    const href = isExternal(item.href) ? item.href : root + item.href;
-    return `<li><a ${linkAttrs(href, item.href === current ? 'aria-current="page"' : '')}>${esc(item.label)}</a></li>`;
+/**
+ * Runs before first paint: restores a saved dark theme (light is the default) and
+ * marks the page once applications have closed, so nothing flashes on load.
+ */
+function bootScript(closesAt) {
+  return `<script>
+(function () {
+  var root = document.documentElement, saved = null;
+  try { saved = localStorage.getItem('m2h-appearance'); } catch (e) {}
+  root.classList.add('js');
+  if (saved === 'dark') {
+    root.classList.add('dark-theme');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0b0b0b');
+  }
+  if (${closesAt ? `Date.now() >= ${closesAt}` : 'true'}) root.classList.add('applications-closed');
+})();
+</script>`;
+}
+
+function primaryNav(site, root, current, onIndex) {
+  const items = site.nav.map((item) => {
+    // On the course page, section links stay in the document instead of reloading it.
+    const local = onIndex && item.href.startsWith('index.html#');
+    const href = local ? item.href.slice('index.html'.length) : isExternal(item.href) ? item.href : root + item.href;
+    const attributes = [item.href === current ? 'aria-current="page"' : '', local ? 'data-section-link' : ''].filter(Boolean).join(' ');
+    return `<li><a ${linkAttrs(href, attributes)}>${esc(item.label)}</a></li>`;
   }).join('');
-  return `<nav class="wrap secondary-nav" aria-label="Course navigation"><ul>${items}</ul></nav>`;
+  return `<nav class="site-nav" aria-label="Primary"><ul role="list">${items}</ul></nav>`;
+}
+
+/** The application call to action under the header on every page except the 404 page. */
+function applyBanner(site, timezone, path) {
+  const apply = site.apply;
+  if (!apply?.enabled || !apply.banner || path === '404.html') return '';
+  const due = deadline(apply, timezone);
+  const { kicker, headline, text, buttonLabel } = apply.banner;
+  return `<section class="apply-banner when-open" aria-labelledby="apply-title">
+  <div class="wrap apply-inner">
+    <div class="apply-copy">
+      ${kicker ? `<p class="apply-kicker">${esc(kicker)}</p>` : ''}
+      <p class="apply-headline" id="apply-title">${esc(headline.replace('{deadline}', due.day))}</p>
+      ${text ? `<p class="apply-text">${esc(text)}</p>` : ''}
+    </div>
+    <p class="apply-action">
+      <a class="button button-apply" data-apply-link ${linkAttrs(apply.url)}>${esc(buttonLabel || apply.buttonLabel)} ${icons.external}</a>
+      <span class="apply-due">Deadline: <time datetime="${esc(due.iso)}">${esc(due.date)}, ${esc(due.time)} ${esc(due.zone)}</time></span>
+    </p>
+  </div>
+</section>
+`;
 }
 
 /** Shared static shell. The root prefix also serves assets on nested 404 URLs. */
-function page({ site, title, description, path, current, body, root = '' }) {
+function page({ site, title, description, path, current, body, root = '', timezone }) {
   const onIndex = path === 'index.html';
   const base = (site.basePath || '').replace(/\/$/, '');
-  const absolute = relative => `${site.siteUrl.replace(/\/$/, '')}${base}/${relative.replace(/^\//, '')}`;
+  const absolute = (relative) => `${site.siteUrl.replace(/\/$/, '')}${base}/${relative.replace(/^\//, '')}`;
   const canonical = absolute(onIndex ? '' : path);
-  const version = site.version ? ` <span class="brand-version">v${esc(site.version)}</span>` : '';
+  const apply = site.apply;
+  const closesAt = apply?.enabled ? Date.parse(apply.closesAt) : 0;
+  const version = site.version ? `<span class="brand-version">v${esc(site.version)}</span>` : '';
+  const applyLink = apply?.enabled
+    ? `<a class="nav-cta when-open" data-apply-link ${linkAttrs(apply.url)}>${esc(apply.banner?.navLabel || 'Apply')}</a>`
+    : '';
 
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFAF7">
-<meta name="theme-color" content="#191619">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f5">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
@@ -58,23 +98,26 @@ function page({ site, title, description, path, current, body, root = '' }) {
 ${site.allowIndexing === false || path === '404.html' ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="icon" href="${esc(root)}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${esc(root)}assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${esc(root)}assets/img/apple-touch-icon.png">
-<script src="${esc(root)}assets/js/appearance.js"></script>
+<link rel="preload" href="${esc(root)}assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${esc(root)}assets/fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+${bootScript(closesAt)}
 <link rel="stylesheet" href="${esc(root)}assets/css/site.css">
-${onIndex ? `<link rel="stylesheet" href="${esc(root)}assets/css/course.css">\n<script defer src="${esc(root)}assets/js/course.js"></script>\n` : ''}<link rel="stylesheet" href="${esc(root)}assets/css/team.css">
-<script defer src="${esc(root)}assets/js/contact.js"></script>
+<script defer src="${esc(root)}assets/js/site.js"></script>
 </head>
-<body>
+<body${closesAt ? ` data-closes-at="${closesAt}"` : ''}>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap">
-    <div class="masthead">
-      <a class="brand" href="${esc(root + 'index.html')}">${esc(site.name)}${version}</a>
-      <span class="site-byline">${esc(site.hbrn.relationship)}</span>
-      ${appearancePicker()}
+  <div class="wrap header-inner">
+    <a class="brand" href="${esc(root + 'index.html')}">${brandName(site.name)}${version}</a>
+    ${primaryNav(site, root, current, onIndex)}
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>${icons.moon}${icons.sun}</button>
+      ${applyLink}
     </div>
-  </div>${onIndex ? '' : '\n  ' + secondaryNav(site, root, current)}
+  </div>
+  <div class="read-progress" aria-hidden="true"></div>
 </header>
-<main id="main" tabindex="-1">
+${applyBanner(site, timezone, path)}<main id="main" tabindex="-1">
 ${body}
 </main>
 <footer class="site-footer">

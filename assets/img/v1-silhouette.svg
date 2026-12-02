@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img" aria-labelledby="v1-title v1-desc">
   <title id="v1-title">Metal2Humanoid: design being finalized</title>
-  <desc id="v1-desc">A gray humanoid silhouette with a large question mark, standing in for the Metal2Humanoid design, which is being finalized.</desc>
-  <rect width="480" height="320" fill="#FBFAF7"/>
-  <g transform="translate(240 158)">
-    <g fill="#E8E3D9" stroke="#C9C2B5" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round">
+  <desc id="v1-desc">A dashed humanoid outline with a large question mark, standing in for the Metal2Humanoid design, which is being finalized.</desc>
+  <!-- Transparent background and mid-tone strokes so the placeholder reads on both the dark and the light theme. -->
+  <g transform="translate(240 162)">
+    <g fill="#8a8f96" fill-opacity=".14" stroke="#8a8f96" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round">
       <circle cx="0" cy="-110" r="22"/>
       <rect x="-34" y="-82" width="68" height="92" rx="14"/>
       <rect x="-66" y="-78" width="22" height="86" rx="11" transform="rotate(8 -55 -35)"/>
@@ -13,7 +13,6 @@
       <rect x="-40" y="112" width="38" height="12" rx="5"/>
       <rect x="2" y="112" width="38" height="12" rx="5"/>
     </g>
-    <text x="0" y="-6" text-anchor="middle" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" fill="#A64B1F">?</text>
+    <text x="0" y="-6" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" fill="#2ea864">?</text>
   </g>
-  <text x="240" y="302" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="14" fill="#5D5A54">Metal2Humanoid · design being finalized</text>
 </svg>

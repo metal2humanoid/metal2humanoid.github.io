@@ -39,7 +39,11 @@ const icons = {
   download: '<svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M8 2v8m0 0 3-3M8 10 5 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   mail: '<svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M2.5 4h11v8h-11zM2.5 4.5 8 9l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
   arrow: '<svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  play: '<svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>'
+  play: '<svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+  cap: '<svg class="icon" aria-hidden="true" viewBox="0 0 16 16" width="15" height="15"><path d="M1.5 6.2 8 3.2l6.5 3L8 9.2zM4.2 7.6v2.9c0 .8 1.7 1.7 3.8 1.7s3.8-.9 3.8-1.7V7.6M14.5 6.2v3.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  sun: '<svg class="icon icon-sun" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="2.9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+  moon: '<svg class="icon icon-moon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M13.6 9.7A5.9 5.9 0 0 1 6.3 2.4a5.9 5.9 0 1 0 7.3 7.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+  chevron: '<svg class="icon icon-chevron" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M8 2.5v11M3.8 9.6 8 13.8l4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 
 const STATUS_LABELS = {

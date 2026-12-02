@@ -1,74 +1,109 @@
 {
+  "_doc": "January schedule. Dates are ISO (YYYY-MM-DD) in America/New_York. Each session drives both the calendar grid and the week-by-week list. Session 'type' is one of: orientation, lecture, lab, session (open hours, hackathon time), showcase (Demo Day), break. 'title' is the short calendar label; 'summary' is the sentence shown in the week list. 'time' is a display string, or null to show the calendar's 'tbdLabel'. Set 'mandatory' to true to flag a session in the calendar and list it in the callout above it. 'label' overrides the default kind label (for example 'Hackathon'). 'note' is a short remark shown on a break day. Set 'published' to false to keep a session on file without showing it. Two sessions may share a date.",
   "timezone": "America/New_York",
+  "calendar": {
+    "title": "Calendar",
+    "month": "January 2027",
+    "intro": "Lectures are in Room 1-150 on Tuesdays and Thursdays, 1–2:30 pm. Labs and open hours are at Metropolis. Lab 1 on Friday, January 8 runs 1–4 pm; times for the later Friday labs are still to be announced.",
+    "tbdLabel": "Time TBD"
+  },
   "meetings": [
     {
       "kind": "Week 1",
-      "when": "Mon–Fri · 1–4 pm",
-      "optional": "Sat, Jan 9 · Showcase & office hours (optional)"
+      "when": "Mon–Thu · 1–4 pm",
+      "range": "Fri, Jan 8 · Lab 1 · 1–4 pm · Metropolis"
     },
     {
       "kind": "Weeks 2–4",
-      "when": "Tue & Thurs · 1–2:30 pm",
-      "range": "Fri labs, Jan 15 & 22 · 1–4 pm",
-      "optional": "Sat, Jan 23 · Office hours (optional)"
+      "when": "Tue & Thu · 1–2:30 pm",
+      "range": "Fri labs, Jan 15 & 22 · time TBD"
     },
     {
       "kind": "Demo Day",
-      "when": "Fri, Jan 29"
+      "when": "Fri, Jan 29 · time TBD"
     }
   ],
-  "commitment": "30 hours & Demo Day.",
+  "commitment": "Lectures in Room 1-150. Labs and open hours at Metropolis.",
   "weeks": [
     {
       "number": 1,
       "title": "Actuator design hackathon",
-      "dates": "January 4–9",
-      "shortDates": "Jan 4–9",
+      "dates": "January 4–8",
+      "shortDates": "Jan 4–8",
       "sessions": [
         {
           "date": "2027-01-04",
-          "type": "lecture",
-          "lectureNumber": 1,
+          "type": "orientation",
+          "mandatory": true,
           "time": "1–4 pm",
-          "title": "Orientation (required), hardware introduction and team formation. Metal2Actuator hackathon begins."
+          "location": "Metropolis",
+          "title": "Orientation",
+          "summary": "Hardware introduction and team formation."
         },
         {
           "date": "2027-01-05",
           "type": "lecture",
-          "lectureNumber": 2,
-          "time": "Lecture 1–2 pm, hackathon 2–4 pm",
-          "title": "Motors and actuators lecture."
+          "lectureNumber": 1,
+          "time": "1–2:30 pm",
+          "location": "Room 1-150",
+          "title": "Introduction and motivation",
+          "summary": "Introduction and motivation."
+        },
+        {
+          "date": "2027-01-05",
+          "type": "session",
+          "label": "Hackathon begins",
+          "time": "2:30–4 pm",
+          "location": "Metropolis",
+          "title": "Hackathon begins",
+          "summary": "Walk together to Metropolis. The Metal2Actuator hackathon begins."
         },
         {
           "date": "2027-01-06",
           "type": "session",
           "time": "1–4 pm",
-          "title": "Open lab for building and testing actuator designs."
+          "location": "Metropolis",
+          "title": "Build and test actuators",
+          "summary": "Open hours for building and testing actuator designs."
         },
         {
           "date": "2027-01-07",
           "type": "lecture",
-          "lectureNumber": 3,
-          "time": "Lecture 1–2 pm, open lab 2–4 pm",
-          "title": "Actuators and humanoids lecture, then open lab."
+          "lectureNumber": 2,
+          "time": "1–2:30 pm",
+          "location": "Room 1-150",
+          "title": "Motors and actuators",
+          "summary": "Motors and actuators."
+        },
+        {
+          "date": "2027-01-07",
+          "type": "session",
+          "time": "2:30–4 pm",
+          "location": "Metropolis",
+          "title": "Open hours",
+          "summary": "Open hours at Metropolis after the lecture."
         },
         {
           "date": "2027-01-08",
           "type": "lab",
           "labNumber": 1,
           "time": "1–4 pm",
-          "title": "Final day of hackathon. Actuators tested to meet spec go into the humanoid build."
+          "location": "Metropolis",
+          "title": "System identification",
+          "summary": "System identification, then putting everything together. Final day of the hackathon: actuators tested to meet spec go into the humanoid build."
         },
         {
           "date": "2027-01-09",
           "type": "session",
+          "published": false,
           "time": null,
-          "optional": true,
-          "title": "Showcase & office hours (optional)."
+          "location": "Metropolis",
+          "title": "Showcase and office hours",
+          "summary": "Showcase & office hours (optional)."
         }
       ],
       "assignment": {
-        "title": "Model a motor's torque–speed curve.",
+        "title": "Model a motor’s torque–speed curve.",
         "notebookLabel": "Motor control notebook",
         "materials": {
           "notebook": "https://github.com/hbrnetwork/metal2humanoid/blob/main/projects/iap/hw1_motor_position_control.ipynb"
@@ -76,7 +111,7 @@
       },
       "milestones": [
         "Every student tests a modified actuator against the shared specification and measures the improvements they chose to explore.",
-        "Staff and volunteers demonstrate coordinated motion on a prepared mechanism by Saturday."
+        "Staff and volunteers demonstrate coordinated motion on a prepared mechanism by the end of the week."
       ]
     },
     {
@@ -86,25 +121,41 @@
       "shortDates": "Jan 11–15",
       "sessions": [
         {
+          "date": "2027-01-11",
+          "type": "break",
+          "title": "Break"
+        },
+        {
           "date": "2027-01-12",
           "type": "lecture",
-          "lectureNumber": 4,
+          "lectureNumber": 3,
           "time": "1–2:30 pm",
-          "title": "Robot motion in simulation."
+          "location": "Room 1-150",
+          "title": "Simulation and motion",
+          "summary": "Robot motion in simulation."
+        },
+        {
+          "date": "2027-01-13",
+          "type": "break",
+          "title": "Break"
         },
         {
           "date": "2027-01-14",
           "type": "lecture",
-          "lectureNumber": 5,
+          "lectureNumber": 4,
           "time": "1–2:30 pm",
-          "title": "How joint angles determine where a robot’s foot lands."
+          "location": "Room 1-150",
+          "title": "Kinematics",
+          "summary": "How joint angles determine where a robot’s foot lands."
         },
         {
           "date": "2027-01-15",
           "type": "lab",
           "labNumber": 2,
-          "time": "1–4 pm",
-          "title": "Teams bring the arms, legs and torso together on the shared humanoid."
+          "time": null,
+          "location": "Metropolis",
+          "title": "Humanoid integration",
+          "summary": "Teams bring the arms, legs and torso together on the shared humanoid."
         }
       ],
       "assignment": {
@@ -121,36 +172,55 @@
     {
       "number": 3,
       "title": "Robot learning and skills",
-      "dates": "January 18–23",
-      "shortDates": "Jan 18–23",
+      "dates": "January 18–22",
+      "shortDates": "Jan 18–22",
       "sessions": [
+        {
+          "date": "2027-01-18",
+          "type": "break",
+          "title": "Break",
+          "note": "Martin Luther King Jr. Day"
+        },
         {
           "date": "2027-01-19",
           "type": "lecture",
-          "lectureNumber": 6,
+          "lectureNumber": 5,
           "time": "1–2:30 pm",
-          "title": "How robots learn movements in simulation."
+          "location": "Room 1-150",
+          "title": "Robot learning",
+          "summary": "How robots learn movements in simulation."
+        },
+        {
+          "date": "2027-01-20",
+          "type": "break",
+          "title": "Break"
         },
         {
           "date": "2027-01-21",
           "type": "lecture",
-          "lectureNumber": 7,
+          "lectureNumber": 6,
           "time": "1–2:30 pm",
-          "title": "Sim2Sim2Real: Moving a skill from simulation to hardware."
+          "location": "Room 1-150",
+          "title": "Skills and Sim2Real",
+          "summary": "Sim2Sim2Real: Moving a skill from simulation to hardware."
         },
         {
           "date": "2027-01-22",
           "type": "lab",
           "labNumber": 3,
-          "time": "1–4 pm",
-          "title": "Train and test robot skills in teams."
+          "time": null,
+          "location": "Metropolis",
+          "title": "Robot skills",
+          "summary": "Train and test robot skills in teams."
         },
         {
           "date": "2027-01-23",
           "type": "session",
+          "published": false,
           "time": null,
-          "optional": true,
-          "title": "Office hours (optional)."
+          "location": "Metropolis",
+          "title": "Office hours",
+          "summary": "Office hours (optional)."
         }
       ],
       "assignment": {
@@ -171,25 +241,41 @@
       "shortDates": "Jan 25–29",
       "sessions": [
         {
+          "date": "2027-01-25",
+          "type": "break",
+          "title": "Break"
+        },
+        {
           "date": "2027-01-26",
           "type": "lecture",
-          "lectureNumber": 8,
+          "lectureNumber": 7,
           "time": "1–2:30 pm",
-          "title": "Humanoid robots in real-world applications."
+          "location": "Room 1-150",
+          "title": "Humanoids and guest lectures",
+          "summary": "Humanoid robots in real-world applications, with guest lectures."
+        },
+        {
+          "date": "2027-01-27",
+          "type": "break",
+          "title": "Break"
         },
         {
           "date": "2027-01-28",
           "type": "lecture",
-          "lectureNumber": 9,
+          "lectureNumber": 8,
           "time": "1–2:30 pm",
-          "title": "Final class and guest lectures."
+          "location": "Room 1-150",
+          "title": "Final class and guest lectures",
+          "summary": "Final class and guest lectures."
         },
         {
           "date": "2027-01-29",
           "type": "showcase",
           "labNumber": 4,
           "time": null,
-          "title": "Demo day. Show off the hardware you built and what the robot can do!"
+          "location": "Metropolis",
+          "title": "Demo Day and mixer",
+          "summary": "Demo day and mixer. Show off the hardware you built and what the robot can do!"
         }
       ],
       "assignment": {

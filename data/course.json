@@ -1,4 +1,5 @@
 {
+  "_doc": "Copy for the January offering at the top of the course page. 'facts' are the At a glance rows; set 'mandatory' on a fact to show the Mandatory badge beside it. 'hero.image' is the picture beside the introduction: {src, width, height, alt, title, note, credit, creditUrl, license, licenseUrl}. It shows the Berkeley Humanoid Lite reference model until the course's own humanoid model is ready; replace src, alt, and the caption fields then.",
   "term": "MIT IAP 2027",
   "headline": "Design your actuator, build the humanoid.",
   "intro": "Hands-on course covering actuator design, humanoid robots, simulation, and policy training.",
@@ -9,21 +10,27 @@
     "display": "January 4–29, 2027"
   },
   "facts": [
-    { "label": "When", "value": "Jan 4–29, 2027 · In-person" },
-    { "label": "Orientation", "value": "Mon, Jan 4 · 1–4 pm (required)" }
+    {
+      "label": "When",
+      "value": "Jan 4–29, 2027 · In-person"
+    },
+    {
+      "label": "Orientation",
+      "value": "Mon, Jan 4 · 1–4 pm · Metropolis",
+      "mandatory": true
+    }
   ],
-  "walkingVideo": {
-    "type": "video",
-    "src": "assets/video/roboto-origin-walk-portrait.mp4",
-    "poster": "assets/img/roboto-origin-walk-portrait.jpg",
-    "width": 344,
-    "height": 430,
-    "alt": "Roboto Origin walks across a blue checkered floor in MuJoCo, seen from a three-quarter side view.",
-    "title": "Humanoid example walking in simulation",
-    "courseNote": "Students will build a different humanoid design.",
-    "creator": "Willie McClinton",
-    "modelCreator": "RoboParty",
-    "modelLicense": "GPL-3.0",
-    "modelLicenseUrl": "https://www.gnu.org/licenses/gpl-3.0.html"
+  "hero": {
+    "image": {
+      "src": "assets/img/renders/bhl-humanoid.webp",
+      "width": 805,
+      "height": 1319,
+      "alt": "Render of the Berkeley Humanoid Lite robot standing, seen from the front left: a light-gray 3D-printed humanoid with visible actuator housings at every joint.",
+      "title": "Berkeley Humanoid Lite reference model",
+      "note": "Students will build a different humanoid design.",
+      "credit": "Rendered by the course team from the published robot model. Design by Hybrid Robotics, UC Berkeley",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
   }
 }

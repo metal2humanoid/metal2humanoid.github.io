@@ -4,7 +4,7 @@ const { esc, initials, linkAttrs } = require('./html');
 
 function teamMember(person) {
   const portrait = person.photo
-    ? `<img class="team-portrait" src="${esc(person.photo)}" width="60" height="60" loading="lazy" decoding="async" alt="">`
+    ? `<img class="team-portrait" src="${esc(person.photo)}" width="72" height="72" loading="lazy" decoding="async" alt="">`
     : `<span class="team-portrait team-initials" aria-hidden="true">${esc(initials(person.name))}</span>`;
   const links = (person.links || []).map(({ url, label }) =>
     `<a ${linkAttrs(url)} aria-label="${esc(person.name)} · ${esc(label)}">${esc(label)}</a>`);
@@ -19,10 +19,10 @@ function teamMember(person) {
 }
 
 function renderTeam({ people }) {
-  return `<section class="team-section" id="team" aria-labelledby="team-title">
-    <h2 id="team-title">${esc(people.title)}</h2>
-    <p class="team-intro">${esc(people.intro)}</p>
-    <ul class="team-roster">${people.members.map(teamMember).join('\n')}</ul>
+  return `<section class="section team-section" id="team" aria-labelledby="team-title">
+    <h2 id="team-title" tabindex="-1">${esc(people.title)}</h2>
+    <p class="section-intro">${esc(people.intro)}</p>
+    <ul class="team-roster" role="list">${people.members.map(teamMember).join('\n')}</ul>
   </section>`;
 }
 
